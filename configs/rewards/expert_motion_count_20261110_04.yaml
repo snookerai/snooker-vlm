@@ -1,0 +1,20 @@
+# Reward used by configs/rl/expert_motion_count_20261110_04.yaml
+snooker:
+  version: '20261110_04'
+  max_points: 10
+  invalid_prediction_reward: -1.0
+  weights:
+    format: 0.1
+    start: 0.2
+    contact: 0.2
+    post: 0.5
+  tolerance_1k:
+    start: 28.0
+    contact: 42.0
+  post_contact:
+    equal_base_fraction: 0.3
+    mse_scale_px: 50.0
+    stop_radius_px: 100.0
+  count_motion:
+    allowance_px: 20.0
+    full_credit_cap_px: 60.0

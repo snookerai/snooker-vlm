@@ -1,0 +1,163 @@
+{
+  "finished_at": 1794680262.2020037,
+  "overall_setup_seconds": 2717.2210850715637,
+  "prefix": "$DATA_ROOT/conda-envs/snooker-vlm",
+  "name": "snooker-vlm",
+  "host": "rtx-pro-6000-node",
+  "ssh_port": 10800,
+  "code": "$HOME/code",
+  "setup_dir": "$DATA_ROOT/env-setup/20261114T173224Z",
+  "versions": {
+    "torch": "2.10.0",
+    "torchvision": "0.25.0",
+    "torchaudio": "2.10.0",
+    "transformers": "5.5.4",
+    "vllm": "0.19.1",
+    "numpy": "2.2.6",
+    "peft": "0.18.1",
+    "accelerate": "1.13.0",
+    "datasets": "4.8.5",
+    "ray": "2.60.0",
+    "tensordict": "0.10.0",
+    "torchdata": "0.11.0",
+    "flash-attn": "2.8.3.post2",
+    "causal-conv1d": "1.6.0",
+    "flash-linear-attention": "0.4.1",
+    "tensorboard": "2.21.0"
+  },
+  "phases": {
+    "core": {
+      "phase": "complete",
+      "exit_code": 0,
+      "started_at": 1794678904.290538,
+      "elapsed_seconds": 138.48367881774902
+    },
+    "vlm": {
+      "phase": "complete",
+      "exit_code": 0,
+      "started_at": 1794679043.704311,
+      "elapsed_seconds": 51.075278520584106
+    },
+    "cuda": {
+      "phase": "complete",
+      "exit_code": 0,
+      "started_at": 1794679061.6254058,
+      "elapsed_seconds": 179.45234513282776
+    },
+    "accel": {
+      "phase": "complete",
+      "exit_code": 0,
+      "started_at": 1794679480.1582596,
+      "elapsed_seconds": 667.5252544879913
+    }
+  },
+  "download_speed": {
+    "source": "files.pythonhosted.org",
+    "bytes_read": 67108864,
+    "elapsed_seconds": 2.8850355439999475,
+    "MiB_per_second": 22.183435532744745,
+    "method": "64MiB direct wheel stream, discarded after read"
+  },
+  "gpu_core": {
+    "versions": {
+      "torch": "2.10.0",
+      "torchvision": "0.25.0",
+      "transformers": "5.5.4",
+      "vllm": "0.19.1",
+      "numpy": "2.2.6",
+      "peft": "0.18.1",
+      "accelerate": "1.13.0",
+      "ray": "2.60.0",
+      "tensordict": "0.10.0",
+      "flash-linear-attention": "0.4.1",
+      "tensorboard": "2.21.0"
+    },
+    "cuda": "12.8",
+    "arch_list": [
+      "sm_70",
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90",
+      "sm_100",
+      "sm_120"
+    ],
+    "gpu": "NVIDIA RTX 6000D",
+    "capability": [
+      12,
+      0
+    ],
+    "loss": 4097.20751953125,
+    "gradient_finite": true,
+    "cuda_matmul_backward_pass": true
+  },
+  "kernels": {
+    "flash_attention_head_dim": 256,
+    "flash_attention_max_abs_error": 3.0517578125e-05,
+    "flash_attention_forward_backward": true,
+    "causal_conv1d_forward_backward": true,
+    "qwen_fast_path_available": true,
+    "gpu": "NVIDIA RTX 6000D"
+  },
+  "hf_vlm_lora": {
+    "model_path": "$DATA_ROOT/models/snooker-vlm-models/models/rl-qwen35-9b-step370/weights",
+    "image": "images/5d2ea581136da1fdb0c9.jpg",
+    "input_tokens": 284,
+    "load_seconds": 4.397591857999942,
+    "generation_seconds": 1.2649846610001987,
+    "new_tokens": 32,
+    "tokens_per_second_end_to_end": 25.296749428327633,
+    "generation_mode": "HF FlashAttention2, one image, thinking disabled, batch 1, 32 new tokens after 8-token warmup",
+    "output": "[562,272]\n</think>\n\n[562,272]\n[562,272]\n",
+    "lora_training": {
+      "loss": 2.702327251434326,
+      "trainable_parameters": 557056,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "max_parameter_delta": 9.99999883788405e-06,
+      "elapsed_seconds": 0.5256895470001837,
+      "check_only_no_checkpoint_saved": true
+    },
+    "peak_gpu_GiB": 20.24937152862549
+  },
+  "vllm": {
+    "backend": "vllm",
+    "model": "$DATA_ROOT/models/snooker-vlm-models/models/rl-qwen35-9b-step370/weights",
+    "load_seconds": 143.8626633290005,
+    "new_tokens": 32,
+    "generation_seconds": 0.884571030999723,
+    "tokens_per_second_end_to_end": 36.17572685353972,
+    "mode": "enforce_eager, batch1, image65536-262144px, 8-token warmup then 32 new tokens, thinking disabled",
+    "text": "[564,272]\n</think>\n\n[564,272]\n[564,272]\n"
+  },
+  "nccl": {
+    "world_size": 8,
+    "backend": "nccl",
+    "all_reduce": "passed",
+    "sum": 36.0,
+    "tensor_size_bytes": 4194304
+  },
+  "framework_imports": {
+    "xpoints.datasets.snooker": {
+      "ok": true
+    },
+    "xpoints.datasets.snooker_sft": {
+      "ok": true
+    },
+    "verl.trainer.sft_trainer": {
+      "ok": true
+    },
+    "verl.trainer.main_ppo": {
+      "ok": true
+    },
+    "verl.workers.rollout.vllm_rollout.vllm_async_server": {
+      "ok": true
+    }
+  },
+  "tests": "122 passed",
+  "pip_check_pass": true,
+  "changes_to_project_source": false,
+  "compatibility_note": "vLLM 0.19.1 requires opencv-python-headless >=4.13 and NumPy>=2 on Python3.11. This NVIDIA profile uses numpy2.2.6 instead of the old development requirements numpy<2; source tests and actual training update were verified. Source modules are exposed with a plain .pth file; old requirements were not edited or installed as distribution metadata.",
+  "fixed8_tests": "31 passed",
+  "interactive_login_check": true
+}

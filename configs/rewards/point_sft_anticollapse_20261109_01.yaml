@@ -1,0 +1,24 @@
+# Reward used by configs/rl/point_sft_anticollapse_20261109_01.yaml
+snooker:
+  version: '20261109_01'
+  max_points: 10
+  invalid_prediction_reward: -1.0
+  weights:
+    format: 0.1
+    count: 0.15
+    start: 0.05
+    contact: 0.15
+    end: 0.3
+    route: 0.25
+  tolerance_1k:
+    start: 28.0
+    contact: 42.0
+    end: 56.0
+    route: 56.0
+  resample_points: 64
+  collapse:
+    weight: 0.15
+    min_reference_motion_1k: 5.0
+    first_leg_fraction: 0.25
+    first_leg_cap_1k: 12.0
+    extent_fraction: 0.25

@@ -1,0 +1,63 @@
+# Point SFT (6,398 strokes, 2 epochs, 398 updates)
+# Frozen from archived run 20261107-02-lora-r16-2epoch (recipe).
+# Prompt: configs/prompts/sft_point.txt
+model:
+  lora_adapter_path: null
+  lora_rank: 16
+  lora_alpha: 32
+  target_modules: model\.language_model\.layers\.[0-9]+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|linear_attn\.(out_proj|in_proj_qkv|in_proj_z|in_proj_b|in_proj_a)|mlp\.(gate_proj|up_proj|down_proj))
+  exclude_modules: null
+  enable_gradient_checkpointing: true
+  enable_activation_offload: false
+  use_remove_padding: true
+  use_fused_kernels: false
+  override_config:
+    attn_implementation: flash_attention_2
+engine:
+  strategy: fsdp
+  model_dtype: bf16
+  dtype: bfloat16
+  use_torch_compile: false
+  use_orig_params: false
+  param_offload: false
+  optimizer_offload: false
+data:
+  train_batch_size: 32
+  micro_batch_size_per_gpu: 1
+  use_dynamic_bsz: false
+  max_token_len_per_gpu: 4096
+  max_length: 4096
+  pad_mode: no_padding
+  truncation: error
+  num_workers: 2
+  val_files: null
+  enable_thinking_default: false
+  custom_cls:
+    path: pkg://snooker_vlm.data.sft_dataset
+    name: SnookerSFTDataset
+optim:
+  lr: 2.0e-05
+  lr_warmup_steps_ratio: 0.05
+  lr_scheduler_type: cosine
+  weight_decay: 0.0
+  clip_grad: 1.0
+checkpoint:
+  save_contents:
+  - optimizer
+  - extra
+  load_contents:
+  - optimizer
+  - extra
+trainer:
+  project_name: snooker-sft
+  experiment_name: qwen38-27b-lora-20261107-02
+  total_epochs: 2
+  save_freq: 20
+  test_freq: -1
+  resume_mode: disable
+  logger:
+  - console
+  - file
+  - tensorboard
+  n_gpus_per_node: 8
+  max_ckpt_to_keep: null

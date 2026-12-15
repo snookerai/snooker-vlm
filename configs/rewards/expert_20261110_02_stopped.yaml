@@ -1,0 +1,17 @@
+# Reward of the expert RL run stopped at step 29 (not reported); kept for the v20261110_02 tests.
+snooker:
+  version: '20261110_02'
+  max_points: 10
+  invalid_prediction_reward: -1.0
+  weights:
+    format: 0.10
+    start: 0.20
+    contact: 0.20
+    stop: 0.15
+    mse: 0.35
+  tolerance_1k:
+    start: 28.0
+    contact: 42.0
+  post_contact:
+    stop_scale_px: 100.0
+    mse_scale_px: 50.0

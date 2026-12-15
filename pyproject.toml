@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "snooker-vlm"
+version = "0.1.0"
+description = "SFT and RL recipes for predicting snooker cue-ball routes with Qwen VLMs (SnookerBench)"
+readme = "README.md"
+license = { text = "MIT AND Apache-2.0" }
+requires-python = ">=3.10"
+# Exact versions are pinned by env/pro6000/requirements.lock.txt and installed by
+# env/pro6000/setup_env.sh; verl is the vendored fork in third_party/verl_pkg.
+# The names below are for documentation and for `pip install -e . --no-deps` users.
+dependencies = [
+  "verl",
+  "torch",
+  "transformers",
+  "peft",
+  "vllm",
+  "ray[default]",
+  "hydra-core",
+  "omegaconf",
+  "tensordict",
+  "accelerate",
+  "datasets",
+  "pyarrow",
+  "pandas",
+  "numpy",
+  "pillow",
+  "pyyaml",
+  "safetensors",
+  "tensorboard",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["snooker_vlm*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

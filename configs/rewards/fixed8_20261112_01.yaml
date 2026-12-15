@@ -1,0 +1,13 @@
+# Reward used by configs/rl/fixed8_20261112_01.yaml
+snooker:
+  version: '20261112_01'
+  output_contract: fixed8_pad_v1
+  max_points: 8
+  invalid_prediction_reward: -1.0
+  weights:
+    format: 0.1
+    point: 0.7
+    route: 0.2
+  mse_scale_px: 50.0
+  route_tolerance_1k: 56.0
+  resample_points: 64

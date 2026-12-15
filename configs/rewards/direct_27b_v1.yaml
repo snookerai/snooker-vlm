@@ -1,0 +1,20 @@
+# Reward used by configs/rl/direct_27b_v1.yaml
+snooker:
+  version: '20261105_01'
+  max_points: 8
+  invalid_prediction_reward: -1.0
+  weights:
+    format: 0.05
+    start: 0.1
+    contact: 0.2
+    end: 0.25
+    route: 0.3
+    count: 0.1
+    repetition: 0.1
+  tolerance_1k:
+    start: 40.0
+    contact: 60.0
+    end: 80.0
+    route: 80.0
+  resample_points: 128
+  repetition_ngram: 9

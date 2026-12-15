@@ -1,0 +1,19 @@
+name: snooker-vlm
+channels:
+  - defaults
+dependencies:
+  - pip
+  - python=3.11
+variables:
+  CPATH: $DATA_ROOT/conda-envs/cuda128-tools/targets/x86_64-linux/include
+  CUDA_HOME: $DATA_ROOT/conda-envs/cuda128-tools
+  HF_HOME: $DATA_ROOT/cache/huggingface
+  LIBRARY_PATH: $DATA_ROOT/conda-envs/cuda128-tools/targets/x86_64-linux/lib
+  MAX_JOBS: '16'
+  TORCH_CUDA_ARCH_LIST: '12.0'
+  TORCH_EXTENSIONS_DIR: $DATA_ROOT/cache/torch-extensions
+  TRITON_CACHE_DIR: $DATA_ROOT/cache/triton
+  UV_CACHE_DIR: $DATA_ROOT/cache/uv
+  VERL_FSDP_ONLY: '1'
+  VLLM_CACHE_ROOT: $DATA_ROOT/cache/vllm
+prefix: $DATA_ROOT/conda-envs/snooker-vlm

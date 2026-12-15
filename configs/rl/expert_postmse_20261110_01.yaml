@@ -1,0 +1,159 @@
+# Expert + post-contact-MSE RL
+# Frozen from archived run job-20261110T071111Z-04bfe1; paper checkpoint: 100.
+# Reward: configs/rewards/expert_postmse_20261110_01.yaml (version 20261110_01); prompt: configs/prompts/rl_trajectory_20261109.txt
+# Set MODEL_PATH, TRAIN_FILE, OUTPUT_DIR, SNOOKER_REWARD_CONFIG, SNOOKER_PROMPT_FILE (scripts/train_rl.sh does this).
+data:
+  train_files:
+  - ${oc.env:TRAIN_FILE}
+  val_files: []
+  train_batch_size: 8
+  gen_batch_size: 8
+  max_prompt_length: 4096
+  max_response_length: 16384
+  seed: 42
+  shuffle: true
+  truncation: error
+  filter_overlong_prompts: false
+  reward_fn_key: data_source
+  custom_cls:
+    path: pkg://snooker_vlm.data.rl_dataset
+    name: SnookerDataset
+  apply_chat_template_kwargs:
+    enable_thinking: true
+    reasoning_effort: medium
+  snooker_max_points: 10
+  max_pixels: 1048576
+  min_pixels: 65536
+actor_rollout_ref:
+  nccl_timeout: 60000
+  model:
+    use_remove_padding: false
+    enable_gradient_checkpointing: true
+    enable_activation_offload: true
+    path: ${oc.env:MODEL_PATH}
+  actor:
+    strategy: fsdp
+    freeze_vision_tower: true
+    optim:
+      lr: 1.0e-06
+      lr_warmup_steps: 10
+      weight_decay: 0.1
+    ppo_mini_batch_size: 8
+    ppo_micro_batch_size_per_gpu: 1
+    use_dynamic_bsz: false
+    use_kl_loss: true
+    kl_loss_coef: 0.0001
+    entropy_coeff: 0
+    grad_clip: 1.0
+    clip_ratio_low: 0.0003
+    clip_ratio_high: 0.0004
+    clip_ratio_c: 10.0
+    policy_loss:
+      loss_mode: gspo
+    loss_agg_mode: seq-mean-token-mean
+    ulysses_sequence_parallel_size: 1
+    fsdp_config:
+      fsdp_size: -1
+      param_offload: true
+      optimizer_offload: true
+      use_orig_params: true
+      model_dtype: fp32
+      mixed_precision:
+        param_dtype: bf16
+        reduce_dtype: fp32
+        buffer_dtype: fp32
+      wrap_policy:
+        transformer_layer_cls_to_wrap:
+        - Qwen3_5DecoderLayer
+    checkpoint:
+      save_contents:
+      - model
+      - optimizer
+      - extra
+      - hf_model
+  ref:
+    log_prob_micro_batch_size_per_gpu: 1
+    log_prob_use_dynamic_bsz: false
+    ulysses_sequence_parallel_size: 1
+    fsdp_config:
+      fsdp_size: -1
+      param_offload: true
+      use_orig_params: true
+      model_dtype: bf16
+      wrap_policy:
+        transformer_layer_cls_to_wrap:
+        - Qwen3_5DecoderLayer
+  rollout:
+    name: vllm
+    mode: async
+    tensor_model_parallel_size: 4
+    gpu_memory_utilization: 0.4
+    n: 8
+    enable_chunked_prefill: true
+    max_model_len: 20480
+    max_num_batched_tokens: 20480
+    log_prob_micro_batch_size_per_gpu: 1
+    log_prob_use_dynamic_bsz: false
+    temperature: 1.0
+    top_p: 1.0
+    top_k: -1
+    val_kwargs:
+      temperature: 1.0
+      top_p: 0.7
+      top_k: -1
+      do_sample: true
+      n: 1
+    max_num_seqs: 32
+algorithm:
+  adv_estimator: grpo
+  use_kl_in_reward: false
+reward:
+  custom_reward_function:
+    path: pkg://snooker_vlm.rewards
+    name: compute_score
+  reward_kwargs:
+    max_resp_len: 16384
+    overlong_buffer_cfg:
+      enable: false
+      len: 256
+      penalty_factor: 0.5
+      log: true
+      apply_only_on_format_valid: false
+  reward_manager:
+    name: dapo
+trainer:
+  logger:
+  - console
+  - file
+  - tensorboard
+  project_name: snooker-vlm
+  nnodes: 1
+  n_gpus_per_node: 8
+  save_freq: 50
+  val_before_train: false
+  test_freq: -1
+  test_at_epoch_end: false
+  total_epochs: 1
+  resume_mode: disable
+  max_actor_ckpt_to_keep: 3
+  default_local_dir: ${oc.env:OUTPUT_DIR}/checkpoints
+  rollout_data_dir: ${oc.env:OUTPUT_DIR}/rollouts
+  val_only: false
+  experiment_name: snooker-train-20261110T071231Z-c491e24f
+  validation_data_dir: null
+ray_kwargs:
+  ray_init:
+    address: local
+    include_dashboard: false
+    num_cpus: 48
+    num_gpus: 8
+    runtime_env:
+      env_vars:
+        VERL_FILE_LOGGER_PATH: ${oc.env:OUTPUT_DIR}/train-metrics.jsonl
+        TENSORBOARD_DIR: ${oc.env:OUTPUT_DIR}/tensorboard
+        WANDB_RUN_ID: snooker-train-20261110T071231Z-c491e24f
+        WANDB_RESUME: never
+        SNOOKER_PROMPT_FILE: ${oc.env:SNOOKER_PROMPT_FILE}
+        SNOOKER_MAX_POINTS: '10'
+        VERL_FSDP_ONLY: '1'
+        SNOOKER_REWARD_CONFIG: ${oc.env:SNOOKER_REWARD_CONFIG}

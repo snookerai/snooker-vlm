@@ -1,0 +1,17 @@
+# Reward used by configs/rl/point_sft_gap_20261110_03.yaml
+snooker:
+  version: '20261110_03'
+  max_points: 10
+  invalid_prediction_reward: -1.0
+  weights:
+    format: 0.1
+    start: 0.2
+    contact: 0.2
+    post: 0.5
+  tolerance_1k:
+    start: 28.0
+    contact: 42.0
+  post_contact:
+    equal_base_fraction: 0.3
+    mse_scale_px: 50.0
+    stop_radius_px: 100.0

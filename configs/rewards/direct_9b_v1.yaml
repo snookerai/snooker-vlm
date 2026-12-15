@@ -1,0 +1,16 @@
+# Reward used by configs/rl/direct_9b_v1.yaml
+snooker:
+  weights:
+    format: 0.1
+    start: 0.15
+    contact: 0.25
+    end: 0.15
+    route: 0.35
+    repetition: 0.1
+  tolerance_1k:
+    start: 40.0
+    contact: 60.0
+    end: 80.0
+    route: 80.0
+  resample_points: 128
+  repetition_ngram: 9
